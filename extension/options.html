@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture in Picture Anywhere</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73;
+    --line: rgba(0,0,0,.09); --accent: #2c6bed;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151517; --card:#1f1f22; --text:#f5f5f7; --muted:#9a9aa0; --line:rgba(255,255,255,.11); --accent:#4b86f2; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 56px 20px; background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  }
+  main { max-width: 540px; margin: 0 auto; }
+  .hero { text-align: center; margin-bottom: 40px; }
+  .hero img { width: 84px; height: 84px; border-radius: 19px; }
+  h1 { font-size: 28px; letter-spacing: -.02em; margin: 16px 0 6px; }
+  .sub { color: var(--muted); margin: 0; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px 4px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 28px; }
+  ol, ul { padding-left: 20px; margin: 0; }
+  li { margin-bottom: 8px; }
+  li:last-child { margin-bottom: 0; }
+  kbd { font: 600 12px ui-monospace, SFMono-Regular, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; }
+  .donate { text-align: center; }
+  .donate p { color: var(--muted); margin: 0 0 16px; }
+  .kofi { display:inline-block; background:#ff5e5b; color:#fff; text-decoration:none; font-weight:600; padding:12px 24px; border-radius:9px; }
+  .kofi:hover { background:#f24a47; }
+  footer { text-align:center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+  footer a { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); text-decoration: none; }
+  footer span { margin: 0 8px; }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="images/icon-256.png" alt="">
+    <h1>Picture in Picture Anywhere</h1>
+    <p class="sub" id="sub">Pop any video out into a floating window — even where the site turns it off.</p>
+  </div>
+
+  <h2>How to use it</h2>
+  <div class="card">
+    <ol>
+      <li>Hover a video and click the <strong>PiP</strong> badge in its corner.</li>
+      <li>Or press <kbd>⌥</kbd><kbd>P</kbd>.</li>
+      <li>Or click the toolbar button and choose <strong>Picture in Picture</strong>.</li>
+    </ol>
+  </div>
+
+  <h2>Settings</h2>
+  <div class="card">
+    <p style="margin:0">Everything lives in the toolbar button — click it to switch on forcing,
+    auto Picture in Picture on tab switch, the hover badge, or to change the keyboard shortcut.</p>
+  </div>
+
+  <h2>Support</h2>
+  <div class="card donate">
+    <p>Free, with every feature unlocked.<br>If it saves you the price of a paid extension, you can buy me a coffee.</p>
+    <a class="kofi" href="https://ko-fi.com/n4ze3m" target="_blank" rel="noopener">☕︎ Support on Ko-fi</a>
+  </div>
+
+  <footer>
+    <a href="https://github.com/n4ze3m/pip-anywhere" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    <span>·</span>
+    <a href="https://x.com/n4ze3m" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12.6 1.5h2.2l-4.8 5.5 5.7 7.5h-4.5l-3.5-4.6-4 4.6H1.5l5.2-5.9L1.3 1.5h4.6l3.1 4.2zm-.8 11.7h1.2L5.3 2.7H4z"/></svg>@n4ze3m</a>
+  </footer>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PiP Anywhere</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="images/icon-128.png" alt="">
+    <div>
+      <strong>PiP Anywhere</strong>
+      <span>Picture in Picture for any video</span>
+    </div>
+  </header>
+
+  <button id="toggle" class="primary">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1" y="2.5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="7.5" y="7.5" width="6" height="5" rx="1" fill="currentColor"/>
+    </svg>
+    Picture in Picture
+    <kbd id="primaryHint"></kbd>
+  </button>
+
+  <ul class="settings">
+    <li>
+      <label for="forceUnblock">
+        Force Picture in Picture
+        <small>Works on sites that turn it off, like Netflix</small>
+      </label>
+      <input type="checkbox" id="forceUnblock">
+    </li>
+    <li>
+      <label for="autoPip">
+        Auto PiP on tab switch
+        <small>Pops the video out when you switch tabs</small>
+      </label>
+      <input type="checkbox" id="autoPip">
+    </li>
+    <li class="indent">
+      <label for="autoPipReturn">Put it back when you return</label>
+      <input type="checkbox" id="autoPipReturn">
+    </li>
+    <li>
+      <label for="overlayButton">Show button on hover</label>
+      <input type="checkbox" id="overlayButton">
+    </li>
+    <li>
+      <label for="shortcutEnabled">Keyboard shortcut</label>
+      <button type="button" id="recorder" class="recorder" title="Click, then press a key combination"></button>
+      <input type="checkbox" id="shortcutEnabled">
+    </li>
+  </ul>
+
+  <div class="support">
+    <p>Free, with everything unlocked.</p>
+    <a class="kofi" data-url="https://ko-fi.com/n4ze3m" href="#">☕︎ Support on Ko-fi</a>
+  </div>
+
+  <footer>
+    <a data-url="https://github.com/n4ze3m/pip-anywhere" href="#" title="Source on GitHub"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    <span>·</span>
+    <a data-url="https://x.com/n4ze3m" href="#" title="@n4ze3m on X"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12.6 1.5h2.2l-4.8 5.5 5.7 7.5h-4.5l-3.5-4.6-4 4.6H1.5l5.2-5.9L1.3 1.5h4.6l3.1 4.2zm-.8 11.7h1.2L5.3 2.7H4z"/></svg>@n4ze3m</a>
+  </footer>
+
+<script src="shortcut.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

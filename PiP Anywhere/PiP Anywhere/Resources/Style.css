@@ -1,0 +1,63 @@
+* {
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    cursor: default;
+}
+
+:root {
+    color-scheme: light dark;
+    --spacing: 14px;
+}
+
+html { height: 100%; }
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--spacing);
+    margin: 0 28px;
+    height: 100%;
+    font: -apple-system-short-body;
+    text-align: center;
+}
+
+h1 {
+    font: -apple-system-headline;
+    font-size: 20px;
+    margin: -6px 0 -4px;
+}
+
+.status { margin: 0; opacity: .75; max-width: 30em; }
+
+body:not(.state-on, .state-off) :is(.state-on, .state-off) { display: none; }
+body.state-on :is(.state-off, .state-unknown) { display: none; }
+body.state-off :is(.state-on, .state-unknown) { display: none; }
+
+button { font-size: 1em; }
+
+.howto {
+    list-style: none;
+    padding: 12px 18px;
+    margin: 0;
+    text-align: left;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+    border-radius: 10px;
+    line-height: 1.9;
+}
+
+kbd {
+    font: 600 .85em ui-monospace, SFMono-Regular, monospace;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-right: 2px;
+}
+
+.free { margin: 0; opacity: .6; font-size: .92em; max-width: 30em; }
+
+.kofi { cursor: pointer; }
+
+.links { margin: 0; font-size: .88em; opacity: .6; }
+.links a { color: inherit; cursor: pointer; }
