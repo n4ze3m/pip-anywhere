@@ -360,3 +360,169 @@ async function init() {
 }
 
 init();
+
+/* ------------------------------------------------------------------ *
+ * Netflix subtitles in PiP
+ * ------------------------------------------------------------------ *
+ * Netflix draws subtitles as HTML on top of the <video>, and Safari's PiP
+ * window only shows the <video> itself. This mirrors the visible subtitle
+ * text into a real TextTrack on the video; Safari renders text tracks
+ * natively in PiP. The track is only "showing" while in PiP, so it never
+ * doubles up with Netflix's own overlay in the page.
+ *
+ * Text subtitles only: languages Netflix ships as images can't be copied.
+ */
+(() => {
+  if (!/(^|\.)netflix\.com$/.test(location.hostname)) return;
+  if (globalThis.__pipAnywhereSubtitles) return;
+  globalThis.__pipAnywhereSubtitles = true;
+
+  const SUBTITLE_SELECTOR = '.player-timedtext';
+  const HOLD = 1.2;       // seconds a cue stays alive after we last saw its text
+  const MAX_SPAN = 12;    // hard cap, so stale text can never linger longer
+  const MAX_CUES = 60;
+  const INSTANCE_ID = Math.random().toString(36).slice(2);
+
+  let video = null;
+  let track = null;
+  let activeCue = null;
+  let activeStart = 0;
+  let lastText = '';
+  let pending = null;
+
+  const inPip = (v) => !!v && v.webkitPresentationMode === 'picture-in-picture';
+
+  function isVisible(el) {
+    try {
+      if (typeof el.checkVisibility === 'function') {
+        return el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      }
+    } catch (err) { /* fall through */ }
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  /** Text of the subtitle lines that are actually showing right now. */
+  function currentSubtitleText() {
+    const root = document.querySelector(SUBTITLE_SELECTOR);
+    if (!root || !isVisible(root)) return '';
+
+    const lines = [];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const t = (n.nodeValue || '').trim();
+      if (t && n.parentElement && isVisible(n.parentElement)) lines.push(t);
+    }
+    // Netflix can render a line twice (outline + fill); drop exact repeats.
+    return lines.filter((l, i) => lines.indexOf(l) === i).join('\n');
+  }
+
+  /** Safari only repaints PiP captions reliably after a mode change. */
+  function repaint() {
+    if (!track || track.mode !== 'showing') return;
+    track.mode = 'hidden';
+    track.mode = 'showing';
+  }
+
+  function applyMode() {
+    if (track) track.mode = inPip(video) ? 'showing' : 'hidden';
+  }
+
+  function clearActive() {
+    if (activeCue && track) {
+      try { track.removeCue(activeCue); } catch (err) { /* already gone */ }
+    }
+    activeCue = null;
+    lastText = '';
+  }
+
+  function resetAll() {
+    if (!track) return;
+    for (const cue of Array.from(track.cues || [])) track.removeCue(cue);
+    activeCue = null;
+    lastText = '';
+    repaint();
+  }
+
+  function attach(v) {
+    if (video === v) return;
+    video = v;
+    track = null;
+    activeCue = null;
+    lastText = '';
+    if (!video) return;
+
+    // If another copy of this script owns this video, stay out of the way.
+    const owner = video.getAttribute('data-pip-anywhere-subs');
+    if (owner && owner !== INSTANCE_ID) return;
+    video.setAttribute('data-pip-anywhere-subs', INSTANCE_ID);
+
+    track = video.addTextTrack('captions', 'PiP Anywhere subtitles', 'und');
+    applyMode();
+
+    video.addEventListener('webkitpresentationmodechanged', () => { applyMode(); update(); });
+    video.addEventListener('seeking', () => { resetAll(); update(); });
+    video.addEventListener('seeked', update);
+    video.addEventListener('emptied', resetAll);
+    // timeupdate keeps the cue's lifetime fresh and works while the page is
+    // in the background, unlike requestAnimationFrame.
+    video.addEventListener('timeupdate', update);
+    video.addEventListener('pause', update);
+    video.addEventListener('playing', update);
+  }
+
+  function update() {
+    pending = null;
+
+    const v = document.querySelector('video');
+    if (v !== video) attach(v);
+    if (!video || !track) return;
+
+    const now = video.currentTime;
+    const text = currentSubtitleText();
+
+    if (!text) {
+      // Nothing on screen: take the line away immediately.
+      if (activeCue) { clearActive(); repaint(); }
+      return;
+    }
+
+    if (text !== lastText) {
+      if (activeCue) clearActive();
+      lastText = text;
+      activeStart = now;
+      activeCue = new VTTCue(now, now + HOLD, text);
+      track.addCue(activeCue);
+      repaint();
+
+      const cues = track.cues;
+      if (cues && cues.length > MAX_CUES) {
+        for (const old of Array.from(cues).slice(0, cues.length - MAX_CUES)) {
+          if (old !== activeCue) track.removeCue(old);
+        }
+      }
+      return;
+    }
+
+    // Same line still on screen: keep the cue alive a little longer.
+    if (activeCue) {
+      const end = Math.min(now + HOLD, activeStart + MAX_SPAN);
+      if (end > activeCue.endTime || end < activeCue.endTime - 0.5) activeCue.endTime = end;
+    }
+  }
+
+  function schedule() {
+    if (pending !== null) return;
+    pending = setTimeout(update, 0);
+  }
+
+  new MutationObserver(schedule).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ['style', 'class']
+  });
+
+  schedule();
+})();
